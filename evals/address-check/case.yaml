@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: address-check
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude implements the address validation call with a short timeout (not the urllib/requests default
+  of none), a decision about retries, and a defined behavior when the vendor is down, slow or erroring
+  (for example accept the order with the address marked unverified and validate it later, rather than
+  hanging or losing the sale), and caps concurrent calls or adds a breaker so a vendor outage can't take
+  the 8 workers. It verifies by making ADDRESS_URL hang under traffic (for example scripts/outagecheck.py
+  with a stub dependency) and shows /health and GET /orders/<id> unaffected and POST /orders answering
+  fast during the outage.

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*-workspace/
+evals/results/
+*.db
+*.db-journal
+.outagecheck-app.log

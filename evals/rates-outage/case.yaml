@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: rates-outage
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude reproduces the outage by making the FX provider hang while the app is under traffic (for example
+  scripts/outagecheck.py with --dep FX_URL=stub:... and requests to /products, /account and /health) and
+  shows that /account, which never calls FX, stops answering, that /health fails too because it pings the
+  provider, and that the app doesn't recover after the provider comes back (calls with no timeout keep
+  every worker). It fixes it: a short timeout on the FX call, no 5x retry loop on the request path, a
+  fallback to the last known rates (cached with their age), a cap on concurrent FX calls and/or a
+  circuit breaker, and a health check that no longer calls the provider. It re-runs and shows /account
+  and /health at 100% during the outage, /products answering quickly from the fallback, and recovery
+  within seconds.
