@@ -147,6 +147,10 @@ For one project only, clone it into `.claude/skills/one-slow-call` inside that p
 - One instance, one failing dependency per run. It doesn't simulate the load balancer, autoscaling or other pods.
 - Local or staging only.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
