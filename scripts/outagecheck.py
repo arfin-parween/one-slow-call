@@ -84,6 +84,13 @@ def wait_or_hangup(conn, seconds):
     return False
 
 
+class QuietServer(ThreadingHTTPServer):
+    """Keep-alive clients (Node fetch, Go, Java) reset idle connections; that's not an error worth printing."""
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):
+            super().handle_error(request, client_address)
+
+
 class Dep:
     def __init__(self, spec):
         name, _, target = spec.partition("=")
@@ -157,7 +164,7 @@ class Dep:
 
             do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = handle_one
 
-        self.server = ThreadingHTTPServer(("127.0.0.1", self.port), H)
+        self.server = QuietServer(("127.0.0.1", self.port), H)
         self.server.daemon_threads = True
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
